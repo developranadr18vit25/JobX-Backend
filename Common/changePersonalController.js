@@ -8,13 +8,13 @@ const changePersonalData=(async(req,res)=>{
 
     const token=req.headers.authorization.split(" ")[1];
     const decoded=jwt.verify(token,process.env.ACCESS_TOKEN_SECRET);
-    const userid=Number(decoded.UserId);
+    const userid=Number(decoded.updatedData);
     const updatedData=req.body;
 
     await currUser.updateOne({UserId:userid} , {$set:updatedData});
 
     return res.json({
-        mesage:"Credentials updated Successfully"
+        mesage:"Crediential are fine"
     })
 })
 
